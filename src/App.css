@@ -1,0 +1,408 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px;
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.input {
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--text);
+  padding: 10px 12px;
+  border-radius: 10px;
+  min-width: 180px;
+}
+
+.hero {
+  flex: 1;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 12px 16px 48px;
+  text-align: center;
+}
+
+.highlight {
+  color: var(--accent);
+}
+
+.subtitle {
+  opacity: 0.9;
+}
+
+.card {
+  width: min(960px, 92vw);
+  border: 1px solid var(--border);
+  background: var(--card);
+  border-radius: 16px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.result-card {
+  overflow: hidden;
+  transform-origin: center;
+  animation: resultIn 600ms cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+  border: none;
+}
+@keyframes resultIn {
+  0% {
+    transform: scale(0.96);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.02);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.score-badge {
+  margin: 16px auto 0;
+  width: fit-content;
+  background: linear-gradient(90deg, #fda4af, #fde68a);
+  color: #0b0b0b;
+  font-weight: 800;
+  padding: 6px 12px;
+  border-radius: 9999px;
+}
+
+.result-emojis {
+  font-size: 22px;
+  padding: 6px 0 12px;
+}
+
+.wish.sub {
+  opacity: 0.85;
+  text-align: center;
+}
+
+.card .wish {
+  white-space: pre-wrap;
+  padding: 18px 20px 24px;
+  font-size: clamp(16px, 2.4vw, 18px);
+  line-height: 1.9;
+  text-align: left;
+}
+
+.card pre {
+  margin: 0;
+  padding: 18px 20px 24px;
+  overflow-x: auto;
+}
+
+.cta {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+/* Mini game */
+.hud {
+  position: fixed;
+  top: 16px;
+  right: 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+
+.game-tip {
+  position: fixed;
+  left: 50%;
+  top: 68px;
+  transform: translateX(-50%);
+  background: #fff7ed;
+  color: #9a3412;
+  border: 1px solid #fed7aa;
+  padding: 10px 14px;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.07);
+  animation: tipIn 380ms ease-out;
+}
+@keyframes tipIn {
+  from {
+    transform: translate(-50%, -6px);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, 0);
+    opacity: 1;
+  }
+}
+
+.game-balloon {
+  position: fixed;
+  width: 32px;
+  height: 42px;
+  border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+  border: none;
+  cursor: pointer;
+  animation: gameRise 3.4s linear forwards,
+    balloonDrift 3.4s ease-in-out forwards;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.2));
+}
+.game-balloon.popped {
+  transform: scale(0.6);
+  opacity: 0;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+@keyframes gameRise {
+  to {
+    transform: translateY(-110vh);
+  }
+}
+
+.btn {
+  border: 1px solid var(--border);
+  background: var(--buttonBg);
+  color: var(--text);
+  padding: 10px 14px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.1s ease, background 0.2s ease, border-color 0.2s ease;
+}
+
+.btn:hover {
+  transform: translateY(-1px);
+}
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #0b0b0b;
+  font-weight: 700;
+}
+
+.btn.ghost {
+  background: transparent;
+}
+
+.footer {
+  padding: 18px 20px 28px;
+  text-align: center;
+  opacity: 0.8;
+}
+
+/* Theme tokens */
+:root,
+[data-theme="light"] {
+  --bg: #ffffff;
+  --text: #0e1012;
+  --card: #f8fafc;
+  --border: #e2e8f0;
+  --buttonBg: #f1f5f9;
+  --accent: #ff6b6b;
+}
+[data-theme="dark"] {
+  /* Force light theme by mirroring light tokens */
+  --bg: #ffffff;
+  --text: #0e1012;
+  --card: #f8fafc;
+  --border: #e2e8f0;
+  --buttonBg: #f1f5f9;
+  --accent: #ff6b6b;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* Confetti animation */
+.confetti {
+  position: fixed;
+  top: -10px;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  animation: fall 1.4s linear forwards, spin 1.4s ease-in-out forwards;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(110vh);
+    opacity: 0.9;
+  }
+}
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Hearts floating up */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  animation: rise 1.8s ease-out forwards;
+  color: #ff4d6d;
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+}
+@keyframes rise {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-110vh) scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* Sakura petals */
+.petal {
+  position: fixed;
+  top: -10px;
+  width: 16px;
+  height: 12px;
+  background: radial-gradient(circle at 30% 30%, #ffd1e8, #ff8fb7);
+  border-radius: 70% 30% 70% 30% / 60% 40% 60% 40%;
+  transform-origin: center;
+  animation: petalFall 2.2s linear forwards,
+    petalDrift 2.2s ease-in-out forwards;
+}
+@keyframes petalFall {
+  to {
+    transform: translateY(110vh) rotate(540deg);
+    opacity: 0.95;
+  }
+}
+@keyframes petalDrift {
+  50% {
+    margin-left: 40px;
+  }
+}
+
+/* Center burst */
+.particle.burst {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  left: 0;
+  top: 0;
+  transform: translate(var(--tx, 0), var(--ty, 0));
+  animation: burst 800ms ease-out forwards;
+}
+@keyframes burst {
+  0% {
+    transform: translate(0, 0) scale(0.5);
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(0.9);
+    opacity: 0;
+  }
+}
+
+/* Balloons */
+.balloon {
+  position: fixed;
+  bottom: -20px;
+  border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.2));
+  animation: balloonRise 3s ease-in forwards,
+    balloonDrift 3s ease-in-out forwards;
+}
+@keyframes balloonRise {
+  to {
+    transform: translateY(-110vh);
+    opacity: 1;
+  }
+}
+@keyframes balloonDrift {
+  50% {
+    margin-left: var(--dx, 0);
+  }
+}
+
+/* Click sparkles */
+.sparkle {
+  position: fixed;
+  color: #f59e0b;
+  pointer-events: none;
+  animation: sparkleFade 500ms ease-out forwards;
+}
+@keyframes sparkleFade {
+  from {
+    transform: scale(0.6);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Secret card pulse */
+.card .wish:has(+ *) {
+  animation: subtlePulse 1.8s ease-in-out infinite;
+}
+@keyframes subtlePulse {
+  0%,
+  100% {
+    filter: drop-shadow(0 0 0 rgba(0, 0, 0, 0));
+  }
+  50% {
+    filter: drop-shadow(0 4px 14px rgba(255, 109, 109, 0.25));
+  }
+}
+
+/* Mouse trail hearts */
+.trail-heart {
+  position: fixed;
+  left: 0;
+  top: 0;
+  transform: translate(-50%, -50%);
+  color: #ff4d6d;
+  pointer-events: none;
+  animation: trail 800ms ease-out forwards;
+}
+@keyframes trail {
+  0% {
+    transform: translate(-50%, -50%) scale(0.6);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate(-50%, -120%) scale(1.2);
+    opacity: 0;
+  }
+}
